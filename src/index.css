@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; text-rendering: optimizeLegibility; }
+  .grid > *, .flex > * { min-width: 0; }
+  body { @apply bg-page text-ink antialiased text-base; overflow-x: clip; font-feature-settings: "cv11", "ss01", "ss03"; }
+  h1, h2, h3, h4 { @apply tracking-[-0.015em]; }
+  :focus-visible { outline: 2px solid #2F5BEA; outline-offset: 2px; border-radius: 8px; }
+  ::selection { background: #DCE6FF; color: #0F2557; }
+}
+@layer components {
+  .eyebrow { @apply text-2xs font-semibold text-ink-3; }
+  .card-title { @apply text-[15px] font-semibold text-ink; }
+  .skeleton { background: linear-gradient(90deg,#EEF2F9 0px,#F7F9FD 120px,#EEF2F9 240px); background-size: 800px 100%; @apply animate-shimmer; }
+}
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #D4DBEA; border-radius: 99px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media print {
+  aside, header, .print\:hidden { display: none !important; }
+  main { padding: 0 !important; }
+  body { background: #fff; }
+}

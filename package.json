@@ -1,0 +1,48 @@
+{
+  "name": "birge-ai",
+  "version": "1.0.0",
+  "description": "Бірге AI — инклюзивті білім беруге арналған интеллектуалды платформа",
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"node --watch server/index.js\" \"vite\"",
+    "build": "vite build",
+    "start": "NODE_ENV=production node server/index.js",
+    "build:demo": "node scripts/build-illustrations-manifest.mjs && VITE_DEMO_MODE=1 VITE_BASE=./ vite build --outDir dist-demo",
+    "reset-password": "node server/scripts/reset-password.js",
+    "test": "node server/scripts/smoke-test.js",
+    "build:demo-single": "VITE_DEMO_MODE=1 SINGLE_FILE=1 VITE_BASE=./ vite build --outDir dist-single",
+    "illustrations": "node scripts/build-illustrations-manifest.mjs",
+    "prebuild": "node scripts/build-illustrations-manifest.mjs",
+    "tts:setup": "node scripts/tts-setup.mjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "concurrently": "^10.1.0",
+    "framer-motion": "^11.18.2",
+    "lucide-react": "^1.91.0",
+    "postcss": "^8.5.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6",
+    "recharts": "^2.15.4",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^7.0.2",
+    "vite": "^5.4.21",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  }
+}
